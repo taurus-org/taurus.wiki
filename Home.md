@@ -14,10 +14,10 @@ Please find the official Taurus documentation [here](https://www.taurus-scada.or
 
 - [Taurus Enhancement Proposals (TEP)](https://www.taurus-scada.org/en/latest/tep/index.html)
 - ["Taurus Big & Small" Presentation at ICALEPCS2017](TUBPL02_AUTHOR.PDF)
-- "Effortless creation of GUIs with Taurus" Presentation at ICALEPCS2015 (with Video1 and Video2)
+- ["Effortless creation of GUIs with Taurus"](THHC3O03_talk.pdf) Presentation at ICALEPCS2015 (with [Video1](new-gui.mp4) and [Video2](demo_taurus.mp4) + [Comments for videos](THHC3O03_notes_for_videos.txt))
 - Taurus Status Reports in Tango Meetings:
-  - TangoMeeting2017
-  - TangoMeeting2016
+  - [TangoMeeting2017](Taurus_and_Sardana_Status-TangoMeeting201706.pdf)
+  - [TangoMeeting2016](TaurusStatus-TangoMeeting201606-v5.pdf)
 
 
 
