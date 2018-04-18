@@ -18,6 +18,7 @@ Please find the official Taurus documentation [here](https://www.taurus-scada.or
 - Taurus Status Reports in Tango Meetings:
   - [TangoMeeting2017](Taurus_and_Sardana_Status-TangoMeeting201706.pdf)
   - [TangoMeeting2016](TaurusStatus-TangoMeeting201606-v5.pdf)
+- [[Recipes]]
 
 
 ### older docs, from sourceforge old wiki:
