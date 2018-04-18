@@ -1,7 +1,7 @@
 # Delay or Disable Tango Events in Taurus
-(stolen from an internal doc from Sergi Rubio)
+(this recipe was "stolen" from an internal doc from Sergi Rubio)
 
-**Warning:** this may break other things
+**Warning:** this uses an experimental API and may break some widgets
 
 GUI's subscribing to hundred of events may have an slow startup
 It has been partially solved in Tango > 9.2.6, anyway you may try this recipe to start the GUI in polling mode and subscribe events later.
