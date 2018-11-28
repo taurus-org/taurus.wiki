@@ -63,3 +63,8 @@ Install guiqwt from inside the environment:
 ```
 pip install guiqwt
 ```
+
+Finally, install Taurus from the folder where the code is checked out
+```
+pip install --no-deps -e .
+```
