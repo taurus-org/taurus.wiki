@@ -53,3 +53,13 @@ Create the environment from a terminal:
 ```
 conda env create -f py2_qt4_env.yml
 ```
+
+Activate the environment:
+```
+conda activate py2-qt4
+```
+
+Install guiqwt from inside the environment:
+```
+pip install guiqwt
+```
