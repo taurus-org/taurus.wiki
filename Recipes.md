@@ -23,3 +23,33 @@ print('Reenabling events '+'<'*40)
 subscriber = DelayedSubscriber('tango',parent=app,
                                 sleep=10e3,pause=5)
 ```
+
+
+# Create CONDA environment for testing Taurus 
+
+It is possible to create a CONDA environment from YML file. This can be useful to create environments with Taurus dependencies in order to test Taurus.
+
+Recipe for creating Conda environment for installing Taurus dependencies for python2 PyQt4. Create YML file (py2_qt4_env.yml) with the following content:
+```
+name: py2-qt4
+channels:
+  - anaconda
+  - conda-forge
+  - tango-controls
+dependencies:
+  - python=2.7
+  - numpy
+  - pint
+  - future
+  - lxml
+  - ply
+  - pyqt=4
+  - cython
+  - guidata
+  - pytango
+```
+
+Create the environment from a terminal:
+```
+conda env create -f py2_qt4_env.yml
+```
