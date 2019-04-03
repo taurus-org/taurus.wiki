@@ -1,9 +1,11 @@
-
 # Best practices for Taurus 4
 
 The following is a set of recipes of current (for Taurus v4.5) "best practices". It assumes that you are already familiar with Taurus (at least at v3)
+
+This is the materials prepared by @cpascual, @mrosanes and @cfalcon for an internal ~6h seminar which took place at ALBA in 2019-04-03  
  
- 
+
+----- 
 ## Installation and dependencies 
 
 ### Debian
