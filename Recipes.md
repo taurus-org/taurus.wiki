@@ -25,7 +25,7 @@ subscriber = DelayedSubscriber('tango',parent=app,
 ```
 
 
-# Create CONDA environment for testing Taurus 
+# Create CONDA environment (with py2 and Qt4) for testing Taurus 
 
 It is possible to create a CONDA environment from YML file. This can be useful to create environments with Taurus dependencies in order to test Taurus.
 
@@ -67,4 +67,20 @@ pip install guiqwt
 Finally, install Taurus from the folder where the code is checked out
 ```
 pip install --no-deps -e .
+```
+# Create a CONDA environment (with py3 and Qt5) for testing Taurus  
+
+```console
+# Install all dependencies with conda
+conda config --add channels conda-forge
+conda config --add channels tango-controls
+conda create -n py3qt5
+conda activate py3qt5
+conda install python=3 pyqt=5 itango pytango lxml future guidata guiqwt ipython pillow pint ply pyqtgraph pythonqwt numpy scipy
+
+# install taurus and taurus_pyqtgraph in develop mode
+git clone https://github.com/taurus-org/taurus.git
+pip install -e ./taurus  # <-- Note the -e !!
+git clone https://github.com/taurus-org/taurus_pyqtgraph.git
+pip install -e ./taurus_pyqtgraph  # <-- Note the -e !!
 ```
