@@ -13,7 +13,7 @@ Please find the official Taurus documentation [here](https://www.taurus-scada.or
 ## Contributed documents
 
 - [Taurus Enhancement Proposals (TEP)](https://www.taurus-scada.org/en/latest/tep/index.html)
-- [Seminar on "Best Practices for Taurus 4" at ALBA, 2019](https://github.com/taurus-org/taurus/wiki/Best-Practices-for-Taurus-4)
+- Seminar on ["Best Practices for Taurus 4"](https://github.com/taurus-org/taurus/wiki/Best-Practices-for-Taurus-4) at ALBA, April 2019
 - Tutorials from [Sardana & Taurus Workshop in Prague 2018](https://github.com/sardana-org/sardana-followup/blob/master/20180605-Prague/AGENDA.md). 
   - [Tutorial on Taurus eval scheme](https://github.com/sardana-org/sardana-followup/tree/master/20180605-Prague/07-Taurus_Eval_Scheme/07-Taurus_Eval_Scheme.md) 
   - [Tutorial on taurus_pyqtgraph](https://github.com/sardana-org/sardana-followup/blob/master/20180605-Prague/08-taurus_pyqtgraph/08-taurus_pyqtgraph.md)
