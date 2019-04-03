@@ -95,7 +95,7 @@ class Foo(Qt.QWidget):
     def onButtonClicked(self):
         """slot to be called when the button is clicked"""
         dev = taurus.Device('sys/tg_test/1')
-        print('The state of the test device is {}'.format(dev.state()))
+        print('The state of the test device is {}'.format(dev.state))
 
 
 if __name__ == "__main__":
@@ -220,7 +220,7 @@ Even if you are writing a widget/application that will just interact with a Tang
 3. *the separator between a scheme name and the rest is `://`*
     - FALSE: the separator is *the first occurrence of `:`*. The  `//` is actually part of the *authority* name (e.g. `tango:a/b/c`, not `tango://a/b/c`)
 4. *the name of an attribute (or device, or...) does not contain `?`*
-    - FALSE: some schemes may use queries for their models (e.g. [taurus_tangoarchiving](https://github.com/taurus-org/tangoarchiving-scheme)'s attribute name`tgarch:/a/b/c/d?db=tdb?t0=-5d`)
+    - FALSE: some schemes may use queries for their models (e.g. [taurus_tangoarchiving](https://github.com/taurus-org/tangoarchiving-scheme)'s attribute name`tgarch:a/b/c/d?db=tdb?t0=-5d`)
 5. *The fragment is part of an attribute name*
     - FALSE: strictly speaking, the fragment (whatever comes after an unescaped `#` in an URI) [is **not** part of the URI itself](https://tools.ietf.org/html/rfc3986): in `tango:a/b/c/d#wvalue`, the attribute name is just `tango:a/b/c/d`, and `#wvalue` is a "hint" that may (or not) be honored by the client side. For example, **the taurus core does not store the fragment** (it just keeps model singletons), but the widgets do store (and may act on) the fragment name.
 6. *Model names are case-insensitive*
@@ -228,7 +228,7 @@ Even if you are writing a widget/application that will just interact with a Tang
 
 ### Agnostic helpers
 
-`taurus.core` provides an API to help you writing scheme-agnostic code. :
+`taurus.core` provides an API to help you writing scheme-agnostic code:
 
 - `taurus.Authority()`
 - `taurus.Device()`
@@ -258,7 +258,7 @@ Some examples:
 - Validate an Evaluation attribute:
 
     ```python
-    v = taurus.Factory('tango').getAttributeNameValidator()
+    v = taurus.Factory('eval').getAttributeNameValidator()
     v.isValid('eval:rand(5)')  # --> True
     ```
 
@@ -329,7 +329,7 @@ Instead, one **should** do:
 
 ```python
 from taurus.core import TaurusElementType
-_t = taurus.getValidTypesForName('name')[0]
+_t = taurus.getValidTypesForName(name)[0]
 model_type = TaurusElementType[_t]
 ```
 
@@ -376,7 +376,7 @@ def get_full_name(name):
     v = taurus.Factory(scheme).getAttributeNameValidator()
     return v.getNames(name)[0]
 
-if get_full_name(name1) == get_full_name(name1):
+if get_full_name(name1) == get_full_name(name2):
     (...)
 ```
 
@@ -411,7 +411,7 @@ for name in ('tango://controls01:10000/sys/tg_test/1',
 Its output may be surprising:
 ```console
 sys/tg_test/1
-//controls01.cells.es:10000/sys/tg_test/1
+//controls02.cells.es:10000/sys/tg_test/1
 ```
 
 ... until you realize that:
@@ -432,7 +432,7 @@ Taurus provides support via [`taurus.core.units`](http://taurus-scada.org/devel/
 
 ### Things to keep in mind about Quantities
 
-- they have `.magnitude` and `.unit`
+- they have `.magnitude` and `.units`
 - they are associated to a pint `UnitRegistry`. Taurus' unit registry and its associated Quantity factory can be imported with: 
   ```python 
   from taurus.core.units import UR, Q_  # Q_ is an alias for Quantity
@@ -512,11 +512,56 @@ From the [API changes table](http://taurus-scada.org/devel/taurus3to4.html#api-c
 
 ### Mapping between Tango and Taurus DevStates
 - ON, OFF, CLOSE, OPEN, INSERT, EXTRACT, MOVING, STANDBY, RUNNING, INIT ->**Taurus Ready** 
-- FAULT, ALARM, DISABLE -> **Taurus NotReady** 
+- FAULT, DISABLE, INIT -> **Taurus NotReady** 
 - UNKNOWN -> **Taurus Undefined** 
 
 For the color mappings, see http://taurus-scada.org/users/ui/ui_colors.html
 
+
+## Model fragments
+
+From [RFC3986](https://tools.ietf.org/html/rfc3986#page-24):
+>A fragment identifier component is indicated by the presence of a number sign ("#") character and terminated by the end of the URI.
+
+and:
+
+>Fragment identifiers have a special role in information retrieval systems as the primary form of client-side indirect referencing (...) **to specifically identify aspects of an existing resource** that are only indirectly provided by the resource owner (...) the fragment identifier **is not used in the scheme-specific processing of a URI**; instead, the fragment (...) **is dereferenced solely by the user agent**, regardless of the URI scheme.
+   
+... which for taurus model URIs is translated as (from TEP14): 
+
+- The model object is fully referenced by the model URI **without the fragment name**. i.e., the scheme Factory will ignore the fragment component of the URI when providing the model object. 
+- The fragment may **optionally** be used by the client (e.g. a widget) to identify "aspects" of the model (e.g. members of the model object, or slices of values,...)
+- The model objects provide the [`getFragmentObj()`](http://taurus-scada.org/devel/api/taurus/core/_TaurusModel.html#taurus.core.TaurusModel.getFragmentObj) method to dereference a fragment name. In its current implementation, the fragment is computed from a the model itself by *evaluating* the expression "<model>.<fragmentName>"
+
+See a [more detailed explanation from TEP14](https://github.com/taurus-org/taurus/blob/develop/doc/source/tep/TEP14.md#interpretation-of-fragments-in-model-names)
+
+And also see the [support for slices added by TEP15](http://www.taurus-scada.org/tep?TEP15.md)
+
+### examples of fragments usage
+
+#### Some widgets use the fragments... but not all do:
+
+The following code ...
+```python
+# suppose that the rvalue of tango:a/b/c/d  is ["a","b","c","d","e","f"]
+name = 'tango:a/b/c/d#rvalue[:4:2]'
+label = TaurusLabel()  # <- uses fragments
+table = TaurusValuesTable()  # <- ignores fragments
+label.setModel(name)
+table.setModel(name)
+```
+
+would result in the label showing `['a','c']` and the table showing something like:
+
+
+|   |
+| - |
+| a |
+| b |
+| c |
+| d |
+| e |
+| f |
 
 
 ## PyQt new-style signals
@@ -527,7 +572,7 @@ Applications using old-style signals still work with taurus4, but they will not 
 
 So it is about time to migrate your signals to new-style.
 
-In most cases this can be best done manually, but for larger projects, you may be interested in using [this](https://github.com/cpascual/fixsignals)
+In most cases this can be best done manually, but for larger projects, you may be interested in using [the `fixsignals` semiautomated fixer](https://github.com/cpascual/fixsignals)
 
 Please read the [new-style signals documentation](https://www.riverbankcomputing.com/static/Docs/PyQt5/signals_slots.html) and familiarize yourself with it
 
@@ -570,7 +615,7 @@ For example, the following code works well with old-style signals because the ol
 class MyDialog(QWidget):
     def __init__(self):
         (...)
-        self.connect(self, Qt.SIGNAL('applied'), self.myslot)
+        self.connect(self, Qt.SIGNAL('applied'), self.applied)
     def applied(self):
         (...)
 ```
@@ -593,18 +638,18 @@ class MyCombo(QComboBox):
         print text.lower()
 ```
 
-This code will not work pected, because instead of receiving a str, the `_onChanged` method will receive an integer.
+This code will not work as expected, because instead of receiving a str, the `_onChanged` method will receive an integer.
 
 Fix this by explicitly connecting the right overloaded signal:
 ```python
 self.currentIndexChanged['QString'].connect(self._onChanged)
 ```
 
-It can also be solved by pecifying the accepted type with a pyqtSlot decorator:
+It can also be solved by specifying the accepted type with a pyqtSlot decorator:
 ```python
 @pyqtSlot("QString")
 def _onChanged(self, text):
-    print()text.lower())
+    print(text.lower())
 ```
 
 
@@ -638,7 +683,7 @@ For example, doing the connection like this:
 ```python
 self.clicked[()].connect(self.print_msg)
 ```
-... would work with PyQt < 5.2, but not in 5.3+
+... would work with PyQt <= 5.2, but not in 5.3+
 
 **TIP:** If possible, avoid the issue by **not using methods with optional arguments as a slot**.
 
@@ -749,7 +794,7 @@ class FooMixin(object):
 
 ## Writing code compatible with python 2.7 and 3.5+ 
 
-### Support only py3 (unless you really need to suport py2)?
+### Support only py3 (unless you really need to support py2)?
 
 Python 2 [is dying soon](https://pythonclock.org/), so you really should write code that works with python3.
 
@@ -795,52 +840,6 @@ This is a bit personal... but I prefer to keep the hacks at a minimum, so I reco
 
 
 
-## Model fragments
-
-From [RFC3986](https://tools.ietf.org/html/rfc3986#page-24):
->A fragment identifier component is indicated by the presence of a number sign ("#") character and terminated by the end of the URI.
-
-and:
-
->Fragment identifiers have a special role in information retrieval systems as the primary form of client-side indirect referencing (...) **to specifically identify aspects of an existing resource** that are only indirectly provided by the resource owner (...) the fragment identifier **is not used in the scheme-specific processing of a URI**; instead, the fragment (...) **is dereferenced solely by the user agent**, regardless of the URI scheme.
-   
-... which for taurus model URIs is translated as (from TEP14): 
-
-- The model object is fully referenced by the model URI **without the fragment name**. i.e., the scheme Factory will ignore the fragment component of the URI when providing the model object. 
-- The fragment may **optionally** be used by the client (e.g. a widget) to identify "aspects" of the model (e.g. members of the model object, or slices of values,...)
-- The model objects provide the [`getFragmentObj()`](http://taurus-scada.org/devel/api/taurus/core/_TaurusModel.html#taurus.core.TaurusModel.getFragmentObj) method to dereference a fragment name. In its current implementation, the fragment is computed from a the model itself by *evaluating* the expression "<model>.<fragmentName>"
-
-See a [more detailed explanation from TEP14](https://github.com/taurus-org/taurus/blob/develop/doc/source/tep/TEP14.md#interpretation-of-fragments-in-model-names)
-
-And also see the [support for slices added by TEP15](http://www.taurus-scada.org/tep?TEP15.md)
-
-### examples of fragments usage
-
-#### Some widgets use the fragments... but not all do:
-
-The following code ...
-```python
-# suppose that the rvalue of tango:a/b/c/d  is ["a","b","c","d","e","f"]
-name = 'tango:a/b/c/d#rvalue[:4:2]'
-label = TaurusLabel()  # <- uses fragments
-table = TaurusValuesTable()  # <- ignores fragments
-label.setModel(name)
-table.setModel(name)
-```
-
-would result in the label showing `['a','c']` and the table showing something like:
-
-
-|   |
-| - |
-| a |
-| b |
-| c |
-| d |
-| e |
-| f |
-
-
 ## Improved eval scheme 
 
 The eval scheme has progressed a lot since taurus 3.
@@ -853,12 +852,15 @@ The eval scheme has progressed a lot since taurus 3.
 
 See details and examples for all this in the [docs of the eval scheme](http://taurus-scada.org/devel/api/taurus/core/evaluation.html)
 
+
 ### examples of use cases
+
+See [this tutorial](https://github.com/sardana-org/sardana-followup/blob/master/20180605-Prague/07-Taurus_Eval_Scheme/07-Taurus_Eval_Scheme.md)
 
 #### To process an existing attribute
 
 Add an offset to the tango `a/b/c/d` attribute:
-`eval:{tango:a/b/c/d}+Q_("10mm")`
+`eval:{tango:a/b/c/d}+Q("10mm")`
 
 Cast a boolean attr to an int to plot it in a trend:
 `eval:int({sys/tg_test/1/boolean_scalar})`
@@ -880,6 +882,10 @@ The user/developer can change the "formatter" used by a widget instance, by all 
 The "formatter" is used by the [`.displayValue()`](http://taurus-scada.org/devel/api/taurus/qt/qtgui/base/_TaurusBaseComponent.html#taurus.qt.qtgui.base.TaurusBaseComponent.displayValue) method of `TaurusBaseComponent` for transforming the value into a string representation.
 
 The "formatter" can be a [python format string](https://docs.python.org/2/library/string.html) or a callable that returns a python format string (for details, see )
+
+### using Formatters
+
+See some usage examples in [this tutorial](https://github.com/sardana-org/sardana-followup/blob/master/20180605-Prague/09_taurus_formatter.md)
 
 ### existing formatters
 
@@ -932,6 +938,7 @@ The main stuff still missing is:
 1. install the plugin (the module will be installed as `taurus_pyqtgraph` **and** at the same time be available as `taurus.qt.qtgui.tpg`)
 2. The philosophy is that you should use `tpg` as an extension to regular `pyqtgraph` widgets. Therefore you should read the [official pyqtgraph docs ](http://www.pyqtgraph.org/documentation) , and also run the official demo with `python -m pyqtgraph.examples`
 3. taurus_pyqtgraph also has [some examples](https://github.com/taurus-org/taurus_pyqtgraph/tree/master/taurus_pyqtgraph/examples). Have a look at them. Also have a look at the `__main__` sections of the files in the `taurus_pyqtgraph` module
+4. See [this tutorial](https://github.com/sardana-org/sardana-followup/blob/master/20180605-Prague/08-taurus_pyqtgraph/08-taurus_pyqtgraph.md)
 
 
 ## Icons (taurus.qt.qtgui.icon)
@@ -948,6 +955,9 @@ Usages of the previous API should be supported by taurus4's backwards-compatibil
 
 
 ## Advanced topics to be aware of: New taurus event queue, Delayed events API, setuptools entry points for plugins
+
+### Do not use `useParentModel` API
+TODO
 
 ### Delayed events API
 
