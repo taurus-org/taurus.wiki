@@ -18,20 +18,8 @@ apt-get install python3-taurus python3-taurus-pyqtgraph python-pyqt5
 
 ### Using conda to install development/test environments
 
-```console
-# Install all dependencies with conda
-conda config --add channels conda-forge
-conda config --add channels tango-controls
-conda create -n taurus
-conda activate taurus
-conda install python=3 pyqt=5 itango pytango lxml future guidata guiqwt ipython pillow pint ply pyqtgraph pythonqwt numpy scipy
-
-# install taurus and taurus_pyqtgraph in develop mode
-git clone https://github.com/taurus-org/taurus.git
-pip install -e ./taurus  # <-- Note the -e !!
-git clone https://github.com/taurus-org/taurus_pyqtgraph.git
-pip install -e ./taurus_pyqtgraph  # <-- Note the -e !!
-```
+See [instructions for py3+Qt5](https://github.com/taurus-org/taurus/wiki/Recipes#create-a-conda-environment-with-py3-and-qt5-for-testing-taurus)
+See [instructions for py2+Qt4](https://github.com/taurus-org/taurus/wiki/Recipes#create-conda-environment-with-py2-and-qt4-for-testing-taurus)
 
 ### Selecting a Python Qt binding
 
