@@ -945,10 +945,11 @@ Usages of the previous API should be supported by taurus4's backwards-compatibil
 ---------------
 
 
-## Advanced topics to be aware of: New taurus event queue, Delayed events API, setuptools entry points for plugins
+## Other topics that were not covered but which may be interesting:
+
 
 ### Do not use `useParentModel` API
-TODO
+See https://github.com/taurus-org/taurus/issues/734
 
 ### Delayed events API
 
