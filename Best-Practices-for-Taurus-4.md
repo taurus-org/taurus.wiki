@@ -86,7 +86,7 @@ class Foo(Qt.QWidget):
     def onButtonClicked(self):
         """slot to be called when the button is clicked"""
         dev = taurus.Device('sys/tg_test/1')
-        print('The state of the test device is {}'.format(dev.state))
+        print('The state of the test device is {}'.format(dev.status()))
 
 
 if __name__ == "__main__":
