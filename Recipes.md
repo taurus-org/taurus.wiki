@@ -24,6 +24,11 @@ subscriber = DelayedSubscriber('tango',parent=app,
                                 sleep=10e3,pause=5)
 ```
 
+# Create a CONDA environment (with py3 and Qt5) for testing Taurus
+
+See instructions in the [getting started section of the official docs](http://taurus-scada.org/users/getting_started.html#installing-in-a-conda-environment-windows-and-linux) 
+
+Then you may either [install from a release](http://taurus-scada.org/users/getting_started.html#installing-with-pip-platform-independent) or [install in "develop" mode](http://taurus-scada.org/users/getting_started.html#working-from-git-source-directly-in-develop-mode)
 
 # Create CONDA environment (with py2 and Qt4) for testing Taurus 
 
@@ -68,19 +73,4 @@ Finally, install Taurus from the folder where the code is checked out
 ```
 pip install --no-deps -e .
 ```
-# Create a CONDA environment (with py3 and Qt5) for testing Taurus  
 
-```console
-# Install all dependencies with conda
-conda config --add channels conda-forge
-conda config --add channels tango-controls
-conda create -n py3qt5
-conda activate py3qt5
-conda install python=3 pyqt=5 itango pytango lxml future guidata guiqwt ipython pillow pint ply pyqtgraph pythonqwt numpy scipy
-
-# install taurus and taurus_pyqtgraph in develop mode
-git clone https://github.com/taurus-org/taurus.git
-pip install -e ./taurus  # <-- Note the -e !!
-git clone https://github.com/taurus-org/taurus_pyqtgraph.git
-pip install -e ./taurus_pyqtgraph  # <-- Note the -e !!
-```
