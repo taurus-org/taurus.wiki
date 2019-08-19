@@ -32,45 +32,19 @@ Then you may either [install from a release](http://taurus-scada.org/users/getti
 
 # Create CONDA environment (with py2 and Qt4) for testing Taurus 
 
-It is possible to create a CONDA environment from YML file. This can be useful to create environments with Taurus dependencies in order to test Taurus.
+**Note**: the support for py2 and Qt4 will be dropped soon. Unless you specifically need this environment (e.g. if you are not yet ready to replace PyQwt5 by pyqtgraph), you probably should set up a Py3 and Qt5 environment instead (see above) 
 
-Recipe for creating Conda environment for installing Taurus dependencies for python2 PyQt4. Create YML file (py2_qt4_env.yml) with the following content:
-```
-name: py2-qt4
-channels:
-  - anaconda
-  - conda-forge
-  - tango-controls
-dependencies:
-  - python=2.7
-  - numpy
-  - pint
-  - future
-  - lxml
-  - ply
-  - pyqt=4
-  - cython
-  - guidata
-  - pytango
-```
+```console
+# create the environment
+conda config --add channels conda-forge
+conda config --add channels tango-controls  # for windows, use "tcoutinho" instead of "tango-controls"
+conda create -n py2qt4 python=2 pyqt=4 itango pytango lxml future guidata cython ipython pillow pint ply pyqtgraph pythonqwt numpy scipy pymca click
 
-Create the environment from a terminal:
-```
-conda env create -f py2_qt4_env.yml
-```
+# activate the environment
+conda activate py2qt4
 
-Activate the environment:
-```
-conda activate py2-qt4
-```
-
-Install guiqwt from inside the environment:
-```
+# Install guiqwt from pip (the conda package requires Qt5):
 pip install guiqwt
 ```
 
-Finally, install Taurus from the folder where the code is checked out
-```
-pip install --no-deps -e .
-```
-
+Then you may either [install from a release](http://taurus-scada.org/users/getting_started.html#installing-with-pip-platform-independent) or [install in "develop" mode](http://taurus-scada.org/users/getting_started.html#working-from-git-source-directly-in-develop-mode)
