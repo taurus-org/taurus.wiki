@@ -18,7 +18,7 @@ Please find the official Taurus documentation [here](https://www.taurus-scada.or
   - [Tutorial on Taurus eval scheme](https://github.com/sardana-org/sardana-followup/tree/master/20180605-Prague/07-Taurus_Eval_Scheme/07-Taurus_Eval_Scheme.md) 
   - [Tutorial on taurus_pyqtgraph](https://github.com/sardana-org/sardana-followup/blob/master/20180605-Prague/08-taurus_pyqtgraph/08-taurus_pyqtgraph.md)
   - [Tutorial on Taurus Custom Formatters](https://github.com/sardana-org/sardana-followup/blob/master/20180605-Prague/09_taurus_formatter.md)
-- "Taurus Big & Small" Presentation at ICALEPCS2017 ([conference video](https://www.youtube.com/watch?v=YOaV9FvRKNc) + [slides](TUBPL02_talk.pdf) + [paper](TUBPL02_AUTHOR.PDF))
+- "Taurus Big & Small" Presentation at ICALEPCS2017 ([conference video](https://www.youtube.com/watch?v=YOaV9FvRKNc) + [slides](TUBPL02_talk.pdf) + [paper](tubpl02.pdf))
 - "Effortless creation of GUIs with Taurus" Presentation at ICALEPCS2015 ([slides](THHC3O03_talk.pdf) + [video1](new-gui.mp4) + [video2](demo_taurus.mp4) + [comments for videos](THHC3O03_notes_for_videos.txt) + [paper](thhc3o03.pdf))
 - Taurus Status Reports in Tango Meetings:
   - [TangoMeeting2018](SardanaAndTaurusStatus-TangoMeeting2018.pdf)
