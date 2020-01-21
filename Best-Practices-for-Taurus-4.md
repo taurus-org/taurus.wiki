@@ -15,7 +15,7 @@ This is the materials prepared by @cpascual, @mrosanes and @cfalcon for an inter
 apt-get install python-taurus python-taurus-pyqtgraph python-qwt5-qt4 python-pyqt5
 
 # for python 3
-apt-get install python3-taurus python3-taurus-pyqtgraph python-pyqt5
+apt-get install python3-taurus python3-taurus-pyqtgraph python3-pyqt5
 ```
 
 ### Using conda to install development/test environments
