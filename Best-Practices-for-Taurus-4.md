@@ -336,7 +336,7 @@ isValidName('tango:a/b/c', [ET.Attribute])  # --> False
 isValidName('tango:a/b/c', [ET.Attribute, ET.Device])  # --> True
 ```
 
-#### DON'T...** parse model names assuming tango rules
+#### DON'T... parse model names assuming tango rules
 
 For example, if you are dealing with Tango attributes, instead of:
 
