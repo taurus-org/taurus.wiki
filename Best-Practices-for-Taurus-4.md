@@ -1,8 +1,8 @@
 # Best practices for Taurus 4
 
-The following is a set of recipes of current (for Taurus v4.5) "best practices". It assumes that you are already familiar with Taurus (at least at v3)
+The following is a set of recipes of current "best practices" (for Taurus v4.6). It assumes that you are already familiar with Taurus (at least at v3)
 
-This is the materials prepared by @cpascual, @mrosanes and @cfalcon for an internal ~6h seminar which took place at ALBA in 2019-04-03  
+This is the materials prepared by @cpascual, @mrosanes and @cfalcon for an internal ~6h seminar which took place at ALBA in 2019-04-03 and it has received [minor updates](https://github.com/taurus-org/taurus/wiki/Best-Practices-for-Taurus-4/_history).
  
 
 ----- 
@@ -787,13 +787,13 @@ class FooMixin(object):
 
 ### Support only py3 (unless you really need to support py2)?
 
-Python 2 [is dying soon](https://pythonclock.org/), so you really should write code that works with python3.
+Python 2 [is dead](https://pythonclock.org/), so you really should write code that works with python3.
 
 But, if you do not need to support python2, **the simplest thing is to only support python 3.5+** (debian9 provides python3.5)
 
 **TIP:** consider if you can leave a python2 version of your program in a "mainteinance" branch, and then [convert your code to python3-only with 2to3](https://docs.python.org/3.7/library/2to3.html) and develop new features for python3 only. 
 
-Taurus is already py3-compatible (although note that the qwt5-based widgets are py2-only, so for plotting you will need to use [taurus_pyqtgraph](https://github.com/taurus-org/taurus_pyqtgraph)), and [sardana should follow suit](https://github.com/sardana-org/sardana/issues/1089) before 2020.
+Taurus is already py3-compatible (although note that the qwt5-based widgets are py2-only, so for plotting you will need to use [taurus_pyqtgraph](https://github.com/taurus-org/taurus_pyqtgraph)), and [sardana is now py3-only](https://github.com/sardana-org/sardana/issues/1089).
 
 ### Supporting py2 and py3 simultaneously
 
@@ -904,6 +904,8 @@ In other words: **Do not use options 6 or 7 unless you REALLY know what you are 
 
 ## The plots (PyQwt5, guiqwt, pyqtgraph,...)
 
+*TL;DR*: Use [taurus-pyqtgraph](https://github.com/taurus-org/taurus_pyqtgraph)
+
 In taurus, the following dependencies are used for its various plotting widgets:
 
 - [PyQwt5](https://github.com/PyQwt/PyQwt5): for the`TaurusPlot` and `TaurusTrend` implemented in [`...qtgui.qwt5`](https://taurus-scada.org/devel/api/taurus/qt/qtgui/qwt5.htm) (former `...qtgui.plot`). PyQwt5 is unmaintained, removed from debian10, and only works with py2+Qt4, so it needs to be replaced urgently.
@@ -921,7 +923,6 @@ Many use cases are already covered. If you are starting a new development (or po
 The main stuff still missing is:
 - persistence of user changes related to models (but this is not needed for use cases where the models are set programatically and not altered by the user)
 - full integration with archiving (but basic support already available with the [`taurus_tangoarchiving`](https://github.com/taurus-org/tangoarchiving-scheme) plugin
-- CLI launchers (to be solved with [PR#856](https://github.com/taurus-org/taurus/pull/856))
 - maturity (certainly these clases are less tested than the qwt5 ones!)
 
 ### Tips for Getting started with taurus_pyqtgraph
