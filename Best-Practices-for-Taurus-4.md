@@ -614,7 +614,7 @@ class MyDialog(QWidget):
 ... but when trying to define the new-style signal as `applied = Qt.pyqtSignal()`, we get it overwritten by the definition of the `applied method`.
 
 The strategy to solve it depends on each case:
-- if the applied method is in practice just used a slot and not used by other classes, then the best would be to rename it to something like `_applied` or `_onApply` or, if it needs to be accessible from outside, by `onApply`
+- if the `applied` method is in practice just used as a slot and is not called by other classes, then the best would be to rename it to something like `_applied` or `_onApply` or, if it needs to be accessible from outside, by `onApply`
 - If the the method belongs to a public API, but the signal is mostly used internally, then rename the signal (e.g. `appliedsig = Qt.pyqtSignal()`
 
 #### wrong arguments received from overloaded signals 
@@ -629,14 +629,14 @@ class MyCombo(QComboBox):
         print text.lower()
 ```
 
-This code will not work as expected, because instead of receiving a str, the `_onChanged` method will receive an integer.
+This code will not work as expected, because instead of receiving a string, the `_onChanged` method will receive an integer.
 
 Fix this by explicitly connecting the right overloaded signal:
 ```python
-self.currentIndexChanged['QString'].connect(self._onChanged)
+self.currentIndexChanged["QString"].connect(self._onChanged)
 ```
 
-It can also be solved by specifying the accepted type with a pyqtSlot decorator:
+It can also be solved by specifying the accepted type with a `pyqtSlot` decorator:
 ```python
 @pyqtSlot("QString")
 def _onChanged(self, text):
@@ -663,8 +663,8 @@ class MyButton(QPushButton):
 The problem in this case is that instead of the default message, when the button is pressed, we print: `"False"` .
 
 This is because the clicked signal has 2 overloads: 
-    - `()` (no args, the default overload) 
-    - `bool` (the checked state of the button).
+- `()` (no args, the default overload) 
+- `bool` (the checked state of the button).
     
 And even if the default overload is compatible with the `print_msg` slot, the other overload is selected automatically.
  
@@ -680,8 +680,8 @@ self.clicked[()].connect(self.print_msg)
 
 The following is a summary of recommended strategies that work with any Qt version (see them applied in [this commit](https://github.com/taurus-org/taurus/commit/16e03b9a8)):
 
-- do not explicitly select an overladed signal when the slot does not have optional arguments
-- decorate slots with pyqtSlot to select appropriate arg types:
+- do not explicitly select an overloaded signal when the slot does not have optional arguments
+- decorate slots with `pyqtSlot` to select appropriate arg types:
   ```python
   @pyqtSlot()
   def print_msg(...
