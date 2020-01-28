@@ -436,7 +436,7 @@ Taurus provides support via [`taurus.core.units`](http://taurus-scada.org/devel/
 ### Quantities and Tango
 
 - In Tango, the units are just free-content strings in the attribute configuration. They apply to both the read and write values, as well as the limits.
-- In `taurus.core.tango` when reading a numerical attribute, the unit string is parsed and it is used to construct the quantities the rvalue, wvalue and the limits of the given attribute. 
+- In `taurus.core.tango` when reading a numerical attribute, the unit string is parsed and it is used to construct the quantities of the rvalue, wvalue and the limits of the given attribute. 
 - If the unit is not recognized by pint, a warning is issued and the attribute is considered unitless.
 - when writing to the attribute, the argument of `.write()` can be
     - a quantity: which will be transparently converted to the units in the Tango DB
