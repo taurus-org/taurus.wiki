@@ -69,7 +69,7 @@ from taurus.qt.qtgui.application import TaurusApplication
 
 
 class Foo(Qt.QWidget):
-    """A specialized QLineEdit"""    
+    """A Foo Widget that blah blah..."""    
 
     def __init__(self, parent=None):
 
@@ -77,20 +77,20 @@ class Foo(Qt.QWidget):
         Qt.QWidget.__init__(self, parent=parent)
         
         # load the UI from ./ui/Foo.ui
-        uipath = os.path.join(os.path.dirname(__file__), 'ui', 'Foo.ui')
+        uipath = os.path.join(os.path.dirname(__file__), "ui", "Foo.ui")
         uic.loadUi(uipath, self)
 
         # connect signals  (note: myButton is defined in Foo.ui)
-        self.myButton.clicked.connect(self.onShow)
+        self.myButton.clicked.connect(self.onButtonClicked)
 
     def onButtonClicked(self):
         """slot to be called when the button is clicked"""
-        dev = taurus.Device('sys/tg_test/1')
-        print('The state of the test device is {}'.format(dev.status()))
+        dev = taurus.Device("sys/tg_test/1")
+        print("The status of the test device is {}".format(dev.status()))
 
 
 if __name__ == "__main__":
-    app = TaurusApplication()
+    app = TaurusApplication(cmd_line_parser=None)
     w = Foo()
     w.show()
     sys.exit(app.exec_())
