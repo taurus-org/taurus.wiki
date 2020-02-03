@@ -906,32 +906,7 @@ In other words: **Do not use options 6 or 7 unless you REALLY know what you are 
 
 *TL;DR*: Use [taurus-pyqtgraph](https://github.com/taurus-org/taurus_pyqtgraph)
 
-In taurus, the following dependencies are used for its various plotting widgets:
-
-- [PyQwt5](https://github.com/PyQwt/PyQwt5): for the`TaurusPlot` and `TaurusTrend` implemented in [`...qtgui.qwt5`](https://taurus-scada.org/devel/api/taurus/qt/qtgui/qwt5.htm) (former `...qtgui.plot`). PyQwt5 is unmaintained, removed from debian10, and only works with py2+Qt4, so it needs to be replaced urgently.
-- [guiqwt](https://pythonhosted.org/guiqwt/): for `TaurusImageDialog` and `TaurusTrend2DDialog` implemented in [`...qtgui.extra_guiqwt`](http://taurus-scada.org/v-master/devel/api/taurus/qt/qtgui/extra_guiqwt.html). Does not depend at all of PyQwt5, and supports py2, py3 and Qt4, Qt5 so replacing it is not urgent (but still it should be eventually replaced by pyqtgraph-based widgets) 
--  [pyqtgraph](http://www.pyqtgraph.org/): for `TaurusPlot` and `TaurusTrend` implementions in [`...qtgui.tpg`](https://github.com/taurus-org/taurus_pyqtgraph) (provided by the taurus_pyqtgraph plugin). It supports py2, py3 and Qt4, Qt5 and is the [intended replacement for all taurus plotting widgets](https://github.com/cpascual/taurus/blob/tep17/doc/source/tep/TEP17.md).
-
-### Can I already use the `taurus_pyqtgraph` widgets?
-
-Yes. Please.
-
-[A lot of features are already implemented in taurus_pyqtgraph](https://github.com/taurus-org/taurus_pyqtgraph#features-implementation-checklist) and some features are already better than in the PyQwt5 implementations.
-
-Many use cases are already covered. If you are starting a new development (or porting an application from taurus3), please check if your use case is already covered by `taurus_pyqtgraph`.
-
-The main stuff still missing is:
-- persistence of user changes related to models (but this is not needed for use cases where the models are set programatically and not altered by the user)
-- full integration with archiving (but basic support already available with the [`taurus_tangoarchiving`](https://github.com/taurus-org/tangoarchiving-scheme) plugin
-- maturity (certainly these clases are less tested than the qwt5 ones!)
-
-### Tips for Getting started with taurus_pyqtgraph
-
-1. install the plugin (the module will be installed as `taurus_pyqtgraph` **and** at the same time be available as `taurus.qt.qtgui.tpg`)
-2. The philosophy is that you should use `tpg` as an extension to regular `pyqtgraph` widgets. Therefore you should read the [official pyqtgraph docs ](http://www.pyqtgraph.org/documentation) , and also run the official demo with `python -m pyqtgraph.examples`
-3. taurus_pyqtgraph also has [some examples](https://github.com/taurus-org/taurus_pyqtgraph/tree/master/taurus_pyqtgraph/examples). Have a look at them. Also have a look at the `__main__` sections of the files in the `taurus_pyqtgraph` module
-4. See [this tutorial](https://github.com/sardana-org/sardana-followup/blob/master/20180605-Prague/08-taurus_pyqtgraph/08-taurus_pyqtgraph.md)
-
+See details in the Plotting Guide: http://taurus-scada.org/devel/plotting_guide.html
 
 ## Icons (taurus.qt.qtgui.icon)
 
