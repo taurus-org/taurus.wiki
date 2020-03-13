@@ -37,7 +37,7 @@ Then you may either [install from a release](http://taurus-scada.org/users/getti
 ```console
 # create the environment
 conda config --add channels conda-forge
-conda config --add channels tango-controls  # for windows, use "tcoutinho" instead of "tango-controls"
+conda config --add channels tango-controls
 conda create -n py2qt4 python=2 pyqt=4 itango pytango lxml future guidata cython ipython pillow pint ply pyqtgraph pythonqwt numpy scipy pymca click
 
 # activate the environment
